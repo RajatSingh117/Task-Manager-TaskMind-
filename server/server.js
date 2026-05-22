@@ -49,5 +49,5 @@ app.use(errorHandler);
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, '0.0.0.0', () => {
   console.log(`🚀 TaskMind server running on port ${PORT}`);
-  console.log(`   API base: http://localhost:${PORT}/api`);
+  console.log(`   API base: http://0.0.0.0:${PORT}/api`);
 });
