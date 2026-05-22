@@ -14,9 +14,6 @@ import userRoutes from './routes/userRoutes.js';
 // ─── Load environment variables ─────────────────────────
 dotenv.config();
 
-// ─── Connect to MongoDB ─────────────────────────────────
-connectDB();
-
 // ─── Initialise Express ─────────────────────────────────
 const app = express();
 
@@ -45,9 +42,18 @@ app.use((_req, res) => {
 // ─── Global error handler ───────────────────────────────
 app.use(errorHandler);
 
-// ─── Start server ───────────────────────────────────────
+// ─── Start server (connect to DB first, then listen) ────
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, '0.0.0.0', () => {
-  console.log(`🚀 TaskMind server running on port ${PORT}`);
-  console.log(`   API base: http://0.0.0.0:${PORT}/api`);
-});
+
+(async () => {
+  try {
+    await connectDB();
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`🚀 TaskMind server running on port ${PORT}`);
+      console.log(`   API base: http://0.0.0.0:${PORT}/api`);
+    });
+  } catch (error) {
+    console.error('❌ Failed to start server:', error.message);
+    process.exit(1);
+  }
+})();
